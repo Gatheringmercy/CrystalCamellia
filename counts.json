@@ -1,31 +1,23 @@
 {
-  "total_preview": 437,
-  "total_live_verified": 437,
-  "by_dept_preview": {
-    "Accessories": 150,
-    "Jewelry": 200,
-    "Home & Comfort": 32,
-    "Christmas Gifts": 16,
-    "Bath, Body & Massage": 12,
+  "total_live": 455,
+  "by_dept": {
+    "Accessories": 113,
+    "Jewelry": 312,
+    "Home & Comfort": 12,
+    "Christmas Gifts": 10,
     "For Men": 8
   },
-  "by_dept_live": {
-    "Accessories": 56,
-    "Jewelry": 15
+  "by_source": {
+    "Wona Trading": 273,
+    "A La Mode": 1,
+    "Big Boss Jewelers": 181
   },
-  "designer_style_preview": 164,
-  "designer_style_live": 39,
-  "flash_sale_preview": 143,
-  "flash_sale_live": 15,
-  "price_verified": 187,
-  "price_to_verify": 252,
-  "retail_proposed_range": [
-    37.99,
-    170.99
+  "fine_jewelry_big_boss": 181,
+  "price_verified": 305,
+  "price_to_verify": 150,
+  "retail_range": [
+    31.99,
+    1876.99
   ],
-  "retail_proposed_range_live": [
-    37.99,
-    170.99
-  ],
-  "note": "437 items. Pulled 2026-11-22 per Diana (no Asian writing / overseas-looking): Kimono Poncho 584799 ($91.99) and Bamboo Knee High Socks 719659 ($51.99, also 6Pairs pack). Names in the file have no CJK characters; Asian writing would be in product photos, photo-by-photo check still to do. Flash Sale repriced: 21 items to $19.99, 1 to $29.99; 15 linked items not repriced (Stripe links tied to old prices)."
+  "note": "Go-live 2026-12-07. Removed 144 from the 418 preview set: 107 photo-rule cuts (writing/text or Asian people in photo), 23 flagged for Mercy to decide, 9 not found in Wona, 5 dead images. Added 181 Big Boss Jewelers fine jewelry (real 10K/14K gold + sterling silver), wholesale prices from Big Boss public catalog 2026-12-07, retail = wholesale x2.5 (<$150), x2.0 ($150-400), x1.8 ($400-1000), x1.6 ($1000+), rounded to .99. Big Boss wholesale capped at $1,200 to limit cash needed to buy pieces after orders."
 }
