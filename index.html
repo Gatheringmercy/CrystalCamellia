@@ -88,6 +88,14 @@
   .sale-band .fine{color:var(--on-accent);opacity:.85}
   .sale-band .card{box-shadow:none}
   .sale-band .btn{background:var(--on-accent);color:var(--accent-deep);border-color:var(--on-accent)}
+  /* Christmas featured bands */
+  .xmas-ribbon{background:#1E4D2B;color:#F7EFD2;text-align:center;font-size:14.5px;font-weight:500;letter-spacing:.04em;padding:9px 16px}
+  .xmas-ribbon b{color:#F0D9A0}
+  .xmas-band{background:linear-gradient(135deg,#1E4D2B 0%,#2C6B3F 82%);border:1px solid #1E4D2B;border-radius:16px;padding:26px 24px;margin-top:8px;color:#F7EFD2}
+  .xmas-band h2.sec{color:#F7EFD2}
+  .xmas-band .lede{color:#F7EFD2}
+  .xmas-band .fine{color:#F7EFD2;opacity:.85}
+  .special-band{background:linear-gradient(135deg,#FDF3D7 0%,#FBEFC8 78%);border:1px solid var(--gold);border-radius:16px;padding:26px 24px;margin-top:8px}
   .tag.sale{background:var(--accent);color:var(--on-accent);border:1px solid var(--accent)}
   .finishes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
   .finishes span{border:1px solid var(--rose);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:13.5px;min-height:32px;display:inline-flex;align-items:center}
@@ -151,6 +159,8 @@
 </head>
 <body>
 
+<div class="xmas-ribbon">★ Christmas at The Crystal Camellia — <b>Flash Sale on now</b> ★</div>
+
 <video class="bg-video" id="bgVideo" src="assets/bg-diamonds.mp4" muted loop autoplay playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
 <div class="bg-tint" aria-hidden="true"></div>
 
@@ -158,8 +168,8 @@
   <div class="wrap topbar-in">
     <a class="wordmark" href="#top">The Crystal Camellia<small>A gift site — gifts for everybody</small></a>
     <div class="top-actions">
-      <span class="pill">Draft preview — not live yet</span>
-      <a class="btn" href="#shop" style="min-height:40px;padding:8px 16px">Shop the preview</a>
+      <span class="pill">Christmas Flash Sale · Live now</span>
+      <a class="btn" href="#shop" style="min-height:40px;padding:8px 16px">Shop the store</a>
     </div>
   </div>
 </header>
@@ -169,11 +179,11 @@
   <img class="poster" id="heroPoster" src="assets/hero-poster.jpg" alt="Inside The Crystal Camellia gift shop — candles, gift sets, jewelry, headphones, gift boxes, pajamas, a Christmas tree and perfume" />
   <div class="shade">
     <div class="wrap hero-in">
-      <h1>Gifts for everybody.</h1>
+      <h1>Christmas gifts for everybody.</h1>
       <div class="hero-cta">
-        <a class="btn" href="#shop">Browse the preview</a>
-        <a class="btn ghost" href="#sale">Christmas Flash Sale</a>
-        <a class="btn ghost" href="#designer">Designer Style picks</a>
+        <a class="btn" href="#sale">Shop the Christmas Sale</a>
+        <a class="btn ghost" href="#gifts">Christmas Gifts</a>
+        <a class="btn ghost" href="#special">Special Pieces</a>
       </div>
     </div>
   </div>
@@ -185,27 +195,26 @@
   <section id="sale" aria-labelledby="sale-h">
     <div class="sale-band">
       <h2 class="sec" id="sale-h">Christmas Flash Sale</h2>
+      <p class="lede" style="color:var(--on-accent)">Every sale piece in the store, all on one page — the lowest prices we have, for Christmas.</p>
       <div class="grid" id="saleGrid" aria-label="Sale and blowout picks"></div>
-      <div class="more-row"><button class="btn" id="saleAll" type="button">See all Christmas Flash Sale pieces</button></div>
     </div>
   </section>
 
-  
-  <!-- Christmas Gift Sets -->
-  <section id="gift-sets" aria-labelledby="gs-h">
-    <h2 class="sec" id="gs-h">Christmas Gift Sets</h2>
-    <p class="fine">Coming soon — no gift sets in the store yet.</p>
+  <!-- Christmas Gifts — real gift items in the store -->
+  <section id="gifts" aria-labelledby="gs-h">
+    <div class="xmas-band">
+      <h2 class="sec" id="gs-h">Christmas Gifts</h2>
+      <p class="lede">Gift-ready pieces for Christmas — blankets, ornaments, festive jewelry and more, all in the store now.</p>
+      <div class="grid" id="giftGrid" aria-label="Christmas gift items"></div>
+    </div>
   </section>
 
-<!-- Designer Style -->
-  <section id="designer" aria-labelledby="ds-h">
-    <div class="ds-band">
-      <h2 class="sec" id="ds-h">Designer Style</h2>
-      <div class="finishes" aria-label="Designer Style finishes">
-        <span>Gold-dipped &amp; gold-plated</span><span>Crystal &amp; cubic zirconia (CZ)</span><span>Pearl</span><span>Stainless steel</span><span>Semi-precious stone</span><span>Rhinestone &amp; pavé</span><span>Monogram</span><span>Quatrefoil clover motif</span>
-      </div>
-      <div class="grid" id="dsGrid" aria-label="Featured Designer Style pieces"></div>
-      <div class="more-row"><button class="btn" id="dsAll" type="button">See all Designer Style pieces</button></div>
+<!-- Special Pieces — standout real gold & sterling silver -->
+  <section id="special" aria-labelledby="sp-h">
+    <div class="special-band">
+      <h2 class="sec" id="sp-h">Special Pieces</h2>
+      <p class="lede">Real 14K gold and sterling silver — the showstoppers that make people go wow. The finest pieces in the store.</p>
+      <div class="grid" id="specialGrid" aria-label="Special fine jewelry pieces"></div>
     </div>
   </section>
 
@@ -217,7 +226,7 @@
 
   <!-- Shop -->
   <section id="shop" aria-labelledby="shop-h">
-    <h2 class="sec" id="shop-h">Shop the preview</h2>
+    <h2 class="sec" id="shop-h">Shop the store</h2>
     <div class="shop-tools">
       <input class="search" id="q" type="search" placeholder="Search gifts — try ‘earrings’, ‘pearl’, ‘scarf’, ‘gift set’…" aria-label="Search products" />
       <div class="chips" id="chips" role="group" aria-label="Filter by department"></div>
@@ -248,20 +257,12 @@
   var DEPTS = ["All","Christmas Flash Sale","Designer Style","Jewelry","Accessories","Gift Sets","Bath, Body & Massage","Home & Comfort","Christmas Gifts","Pajamas & Loungewear","For Men"];
 
   var DEPARTMENTS = [
-    {name:"Christmas Flash Sale", target:"Lowest prices in the store", vendor:"The 143 cheapest pieces in the preview", filter:"Christmas Flash Sale", sale:true},
-    {name:"Jewelry", target:"Target 250 drafts", vendor:"Wona Trading (New York) · A La Mode (California)", filter:"Jewelry", inCount:200},
-    {name:"Accessories", target:"Target 120 drafts", vendor:"Scarves, purses, watches, sunglasses, belts, hats, gloves, hair — Wona Trading", filter:"Accessories", inCount:150},
-    {name:"Gift Sets", target:"Target 60 drafts · flagship", vendor:"Built from approved items · Alder Creek & baskets below", status:"Coming soon"},
-    {name:"Gift Baskets", target:"Target 40 drafts", vendor:"Alder Creek Gift Baskets (California) — wholesale prices to confirm in writing", status:"Coming soon"},
-    {name:"Coffee & Tea", target:"Target 40 drafts", vendor:"Temecula Coffee Roasters (California) — fresh-roasted, no monthly fee, no minimum", status:"Coming soon"},
-    {name:"Food Gifts", target:"Target 40 drafts", vendor:"Bulk Beef Jerky (California) · Bangalla (Washington) — nuts, honey, dried fruit, jerky", status:"Coming soon"},
-    {name:"Pajamas & Loungewear", target:"Target 50 drafts", vendor:"Trendsi · CJ US warehouse · Silverts adaptive dusters", status:"Coming soon"},
-    {name:"Bath, Body & Massage", target:"Target 30 drafts", vendor:"Nalpac — tasteful bath & body and massage gifts only", filter:"Bath, Body & Massage", inCount:12},
-    {name:"Mugs, Teacups & Teapots", target:"Target 40 drafts", vendor:"CJ US warehouse · Printful / Printify for personalised mugs", status:"Coming soon"},
-    {name:"Candles, Home & Personalised", target:"Target 40 drafts", vendor:"Candle Builders (New Hampshire) · Wax & Wick (Chicago) · AE Wholesale", filter:"Home & Comfort", inCount:32, inLabel:"32 home pieces in preview"},
-    {name:"Stocking Stuffers & White Elephant", target:"Target 30 drafts", vendor:"Under $25, light and giftable — Nalpac lines · CJ US warehouse smalls", status:"Coming soon"},
-    {name:"For Men, Kids & Babies", target:"Target 30 drafts", vendor:"Men’s pieces in preview · Bambini Layette (California) newborn gift sets to come", filter:"For Men", inCount:8, inLabel:"8 men’s pieces in preview"},
-    {name:"Candy & Chocolate", target:"On hold", vendor:"Diana’s call — candy wholesale is buy-in-bulk, not dropship", status:"On hold", hold:true}
+    {name:"Christmas Flash Sale", target:"Lowest prices in the store", vendor:"All 86 sale pieces — the cheapest in the store", filter:"Christmas Flash Sale", sale:true},
+    {name:"Christmas Gifts", target:"Gift-ready for Christmas", vendor:"Blankets, ornaments, festive jewelry", filter:"Christmas Gifts", inCount:10},
+    {name:"Jewelry", target:"Real gold & sterling silver, plus designer fashion", vendor:"Big Boss Jewelers (fine jewelry) · Wona Trading (New York) · A La Mode (California)", filter:"Jewelry", inCount:631},
+    {name:"Accessories", target:"Scarves, purses, watches, sunglasses, belts, hats, gloves, hair", vendor:"Wona Trading", filter:"Accessories", inCount:113},
+    {name:"Home & Comfort", target:"Home pieces", vendor:"Blankets, throws and home gifts", filter:"Home & Comfort", inCount:12},
+    {name:"For Men", target:"Men's pieces", vendor:"Chains, rings and gifts for men", filter:"For Men", inCount:8}
   ];
 
   function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -343,12 +344,10 @@
 
   function buildDepts(){
     document.getElementById("deptGrid").innerHTML = DEPARTMENTS.map(function(d){
-      var saleLabel = d.sale ? (PRODUCTS.length ? (PRODUCTS.filter(isSale).length+" pieces") : "Lowest prices in the preview") : null;
-      var status = d.hold ? '<span class="status hold">On hold</span>'
-        : (d.filter ? '<span class="status in">In preview · '+(saleLabel || d.inLabel || (d.inCount+" products"))+'</span>'
-        : '<span class="status soon">Coming soon</span>');
+      var saleLabel = d.sale ? (PRODUCTS.length ? (PRODUCTS.filter(isSale).length+" pieces") : "Lowest prices in the store") : null;
+      var status = '<span class="status in">'+(saleLabel || d.inLabel || (d.inCount+" products"))+'</span>';
       var inner = '<h3>'+esc(d.name)+'</h3><div class="row">'+status+'</div>';
-      if (d.filter) return '<button type="button" class="dept" data-filter="'+esc(d.filter)+'" aria-label="Shop '+esc(d.name)+' in the preview">'+inner+'</button>';
+      if (d.filter) return '<button type="button" class="dept" data-filter="'+esc(d.filter)+'" aria-label="Shop '+esc(d.name)+' in the store">'+inner+'</button>';
       return '<div class="dept">'+inner+'</div>';
     }).join("");
     var cards = document.querySelectorAll(".dept[data-filter]");
@@ -358,24 +357,32 @@
     }); }
   }
 
-  function buildDS(){
-    var ds = PRODUCTS.filter(isDS);
-    document.getElementById("dsGrid").innerHTML = ds.slice(0,8).map(cardHTML).join("");
-    var buys = document.querySelectorAll("#dsGrid [data-buy]");
+  function buildGifts(){
+    var gifts = PRODUCTS.filter(function(p){ return p.dept === "Christmas Gifts"; });
+    document.getElementById("giftGrid").innerHTML = gifts.map(cardHTML).join("");
+    var buys = document.querySelectorAll("#giftGrid [data-buy]");
+    for (var i=0;i<buys.length;i++){ buys[i].addEventListener("click", function(){ startCheckout(this); }); }
+  }
+
+  function isSpecial(p){
+    return p.source === "Big Boss Jewelers" && /14k/i.test(p.name||"");
+  }
+  function buildSpecial(){
+    var sp = PRODUCTS.filter(isSpecial).slice().sort(function(a,b){ return parseFloat(b.price) - parseFloat(a.price); });
+    document.getElementById("specialGrid").innerHTML = sp.slice(0,8).map(cardHTML).join("");
+    var buys = document.querySelectorAll("#specialGrid [data-buy]");
     for (var i=0;i<buys.length;i++){ buys[i].addEventListener("click", function(){ startCheckout(this); }); }
   }
 
   function buildSale(){
     var sale = PRODUCTS.filter(isSale).slice().sort(function(a,b){ return parseFloat(a.price) - parseFloat(b.price); });
-    document.getElementById("saleGrid").innerHTML = sale.slice(0,8).map(cardHTML).join("");
+    document.getElementById("saleGrid").innerHTML = sale.map(cardHTML).join("");
     var buys = document.querySelectorAll("#saleGrid [data-buy]");
     for (var i=0;i<buys.length;i++){ buys[i].addEventListener("click", function(){ startCheckout(this); }); }
   }
 
   document.getElementById("q").addEventListener("input", function(){ shown = PAGE; render(); });
   document.getElementById("moreBtn").addEventListener("click", function(){ shown += PAGE; render(); });
-  document.getElementById("dsAll").addEventListener("click", function(){ setDept("Designer Style"); document.getElementById("shop").scrollIntoView({behavior:"smooth"}); });
-  document.getElementById("saleAll").addEventListener("click", function(){ setDept("Christmas Flash Sale"); document.getElementById("shop").scrollIntoView({behavior:"smooth"}); });
 
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
     var v = document.getElementById("heroVideo");
@@ -387,9 +394,9 @@
 
   buildDepts();
   fetch("products-live.json") /* GO-LIVE 2026-12-07: 455 items — 274 Wona/A La Mode (photo-rule clean) + 181 Big Boss fine jewelry. */.then(function(r){ if(!r.ok) throw new Error("load"); return r.json(); }).then(function(d){
-    PRODUCTS = d; buildChips(); buildDS(); buildSale(); buildDepts(); render();
+    PRODUCTS = d; buildChips(); buildSale(); buildGifts(); buildSpecial(); buildDepts(); render();
   }).catch(function(){
-    document.getElementById("countLine").textContent = "The catalogue could not be loaded in this preview. The full product list is in the Vercel-ready store files.";
+    document.getElementById("countLine").textContent = "The catalogue could not be loaded. Please refresh the page to try again.";
   });
 })();
 </script>
