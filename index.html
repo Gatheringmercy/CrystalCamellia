@@ -195,7 +195,7 @@
   <section id="sale" aria-labelledby="sale-h">
     <div class="sale-band">
       <h2 class="sec" id="sale-h">Christmas Flash Sale</h2>
-      <p class="lede" style="color:var(--on-accent)">Every sale piece in the store, all on one page — the lowest prices we have, for Christmas.</p>
+      <p class="lede" style="color:var(--on-accent)">Every jewelry sale piece in the store, all on one page — the lowest prices we have, for Christmas.</p>
       <div class="grid" id="saleGrid" aria-label="Sale and blowout picks"></div>
     </div>
   </section>
@@ -257,10 +257,9 @@
   var DEPTS = ["All","Christmas Flash Sale","Designer Style","Jewelry","Accessories","Gift Sets","Bath, Body & Massage","Home & Comfort","Christmas Gifts","Pajamas & Loungewear","For Men"];
 
   var DEPARTMENTS = [
-    {name:"Christmas Flash Sale", target:"Lowest prices in the store", vendor:"All 86 sale pieces — the cheapest in the store", filter:"Christmas Flash Sale", sale:true},
+    {name:"Christmas Flash Sale", target:"Lowest prices in the store", vendor:"All 56 jewelry sale pieces — the cheapest in the store", filter:"Christmas Flash Sale", sale:true},
     {name:"Christmas Gifts", target:"Gift-ready for Christmas", vendor:"Blankets, ornaments, festive jewelry", filter:"Christmas Gifts", inCount:10},
     {name:"Jewelry", target:"Real gold & sterling silver, plus designer fashion", vendor:"Big Boss Jewelers (fine jewelry) · Wona Trading (New York) · A La Mode (California)", filter:"Jewelry", inCount:631},
-    {name:"Accessories", target:"Scarves, purses, watches, sunglasses, belts, hats, gloves, hair", vendor:"Wona Trading", filter:"Accessories", inCount:113},
     {name:"Home & Comfort", target:"Home pieces", vendor:"Blankets, throws and home gifts", filter:"Home & Comfort", inCount:12},
     {name:"For Men", target:"Men's pieces", vendor:"Chains, rings and gifts for men", filter:"For Men", inCount:8}
   ];
@@ -268,6 +267,7 @@
   function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
   function isDS(p){ return DS_RE.test(p.name||""); }
   function isSale(p){ return !!p.flash_sale; }
+  function isFrontSale(p){ return isSale(p) && p.dept !== "Accessories"; }
   function toast(msg){ var t=document.getElementById("toast"); t.textContent=msg; t.style.display="block"; clearTimeout(t._h); t._h=setTimeout(function(){ t.style.display="none"; },3400); }
 
   // One checkout for every product: the Buy button asks the site's checkout
@@ -344,7 +344,7 @@
 
   function buildDepts(){
     document.getElementById("deptGrid").innerHTML = DEPARTMENTS.map(function(d){
-      var saleLabel = d.sale ? (PRODUCTS.length ? (PRODUCTS.filter(isSale).length+" pieces") : "Lowest prices in the store") : null;
+      var saleLabel = d.sale ? (PRODUCTS.length ? (PRODUCTS.filter(isFrontSale).length+" pieces") : "Lowest prices in the store") : null;
       var status = '<span class="status in">'+(saleLabel || d.inLabel || (d.inCount+" products"))+'</span>';
       var inner = '<h3>'+esc(d.name)+'</h3><div class="row">'+status+'</div>';
       if (d.filter) return '<button type="button" class="dept" data-filter="'+esc(d.filter)+'" aria-label="Shop '+esc(d.name)+' in the store">'+inner+'</button>';
@@ -358,7 +358,7 @@
   }
 
   function buildGifts(){
-    var gifts = PRODUCTS.filter(function(p){ return p.dept === "Christmas Gifts"; });
+    var gifts = PRODUCTS.filter(function(p){ return p.dept === "Christmas Gifts" && !/cap/i.test(p.name||""); });
     document.getElementById("giftGrid").innerHTML = gifts.map(cardHTML).join("");
     var buys = document.querySelectorAll("#giftGrid [data-buy]");
     for (var i=0;i<buys.length;i++){ buys[i].addEventListener("click", function(){ startCheckout(this); }); }
@@ -367,15 +367,20 @@
   function isSpecial(p){
     return p.source === "Big Boss Jewelers" && /14k/i.test(p.name||"");
   }
+  function isSpecialSilver(p){
+    return p.source === "Big Boss Jewelers" && /sterling|925/i.test(p.name||"") && !/14k/i.test(p.name||"");
+  }
   function buildSpecial(){
-    var sp = PRODUCTS.filter(isSpecial).slice().sort(function(a,b){ return parseFloat(b.price) - parseFloat(a.price); });
-    document.getElementById("specialGrid").innerHTML = sp.slice(0,8).map(cardHTML).join("");
+    var gold = PRODUCTS.filter(isSpecial).slice().sort(function(a,b){ return parseFloat(b.price) - parseFloat(a.price); });
+    var silver = PRODUCTS.filter(isSpecialSilver).slice().sort(function(a,b){ return parseFloat(b.price) - parseFloat(a.price); });
+    var sp = gold.slice(0,8).concat(silver.slice(0,4));
+    document.getElementById("specialGrid").innerHTML = sp.map(cardHTML).join("");
     var buys = document.querySelectorAll("#specialGrid [data-buy]");
     for (var i=0;i<buys.length;i++){ buys[i].addEventListener("click", function(){ startCheckout(this); }); }
   }
 
   function buildSale(){
-    var sale = PRODUCTS.filter(isSale).slice().sort(function(a,b){ return parseFloat(a.price) - parseFloat(b.price); });
+    var sale = PRODUCTS.filter(isFrontSale).slice().sort(function(a,b){ return parseFloat(a.price) - parseFloat(b.price); });
     document.getElementById("saleGrid").innerHTML = sale.map(cardHTML).join("");
     var buys = document.querySelectorAll("#saleGrid [data-buy]");
     for (var i=0;i<buys.length;i++){ buys[i].addEventListener("click", function(){ startCheckout(this); }); }
