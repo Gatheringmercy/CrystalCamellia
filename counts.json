@@ -1,23 +1,21 @@
 {
- "total_live": 774,
+ "total_live": 644,
  "by_dept": {
-  "Accessories": 113,
-  "Jewelry": 631,
-  "Home & Comfort": 12,
-  "Christmas Gifts": 10,
+  "Jewelry": 629,
+  "Christmas Gifts": 7,
   "For Men": 8
  },
  "by_source": {
-  "Wona Trading": 273,
+  "Wona Trading": 143,
   "A La Mode": 1,
   "Big Boss Jewelers": 500
  },
  "fine_jewelry_big_boss": 500,
- "price_verified": 624,
- "price_to_verify": 150,
+ "price_verified": 559,
+ "price_to_verify": 85,
  "retail_range": [
   31.99,
   1876.99
  ],
- "note": "Go-live 2026-12-07 (455) + Big Boss fill 2026-12-07 (+319 = 774). Big Boss fill: 319 more fine-jewelry pieces from Big Boss public catalog (2,500 products, re-pulled 2026-12-07), same pricing as go-live: retail = wholesale x2.5 (<$150), x2.0 ($150-400), x1.8 ($400-1000), x1.6 ($1000+), rounded to .99; wholesale capped at $1,200; min profit $31.96. Photo rule applied to all 320 candidates (visual check of first image each): 1 cut (birthstone month-label chart text in photo); engraved words that are the jewelry design itself (state names, Mom, Love, military medallions) kept per Dec 7 precedent. Mix: Pendants & Necklaces 160, Rings 105, Earrings 40, Bracelets 8, Chains 6."
+ "note": "2026-12-07 move: 130 non-jewelry items moved out to Little Luxuries Emporium (Mercy: Camellia must look like a regular fine jewelry store). Moved: scarves 24, keychains 14, hair accessories 13, hats 12, belts 11, watches 10, beach hats/bags/towel/cover-up 10, purses 9, sunglasses 6, blankets 6, slippers 4, Christmas blankets+cap 3, socks 1, earmuffs 1, tumblers 1, leg warmers 1, monogram blanket 1, golf keychain 1, collar insert 1, headband/scarf 1. 128 of the 130 were already in Little Luxuries; only 2 were newly added there. 10 jewelry pieces miscategorized under Accessories dept reclassified to Jewelry (dept+cat). No prices changed."
 }
