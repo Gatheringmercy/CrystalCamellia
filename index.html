@@ -154,12 +154,25 @@
   table.plan th{font-weight:600;color:var(--accent)}
   footer{border-top:1px solid var(--line);margin-top:52px;padding:28px 0 40px;text-align:center;color:var(--muted);font-size:14px}
   footer .fname{font-family:var(--serif);font-size:20px;color:var(--accent);font-weight:600}
+  .trust-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:22px 0 0}
+  .trust-strip div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px}
+  .trust-strip b{color:var(--accent);display:block;font-size:15.5px}
+  .budget-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:16px}
+  .budget-card{background:var(--surface);border:1px solid var(--rose);border-radius:14px;padding:20px;text-align:left;color:var(--text);width:100%}
+  .budget-card:hover{border-color:var(--accent)}
+  .budget-card h3{font-family:var(--serif);font-size:28px;color:var(--accent);margin:0 0 4px}
+  .budget-card p{margin:0;color:var(--muted);font-size:14.5px}
+  .tool-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .tool-label{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  select.sort{min-height:44px;border:1px solid var(--rose);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;padding:8px 12px}
+  .tag.metal{background:var(--surface-soft);color:var(--accent-deep);border:1px solid var(--rose)}
+  .card-note{font-size:12.5px;color:var(--flag-text);background:var(--flag-bg);border:1px solid var(--flag-line);border-radius:8px;padding:5px 8px;margin-top:6px}
   #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:13px 20px;border-radius:10px;display:none;max-width:min(92vw,520px);text-align:center;font-size:15px;z-index:50;box-shadow:var(--shadow)}
 </style>
 </head>
 <body>
 
-<div class="xmas-ribbon">★ Christmas at The Crystal Camellia — <b>Fine jewelry gifts</b> ★</div>
+<div class="xmas-ribbon">★ Christmas gifts — <b>order now</b> · insured shipping, signature required · delivery by Christmas not guaranteed ★</div>
 
 <video class="bg-video" id="bgVideo" src="assets/bg-diamonds.mp4" muted loop autoplay playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
 <div class="bg-tint" aria-hidden="true"></div>
@@ -181,7 +194,8 @@
     <div class="wrap hero-in">
       <h1>Gold, sterling silver, diamond, and gemstone jewelry.</h1>
       <div class="hero-cta">
-        <a class="btn" href="#sale">Gold &amp; Silver Fine Jewelry</a>
+        <a class="btn" href="#budget">Gifts by Budget</a>
+        <a class="btn ghost" href="#sale">Affordable Fine Jewelry</a>
         <a class="btn ghost" href="#gifts">Christmas Gifts</a>
         <a class="btn ghost" href="#special">Special Pieces</a>
         <a class="btn ghost" href="#earrings">Earrings</a>
@@ -195,6 +209,24 @@
 </div>
 
 <main class="wrap">
+
+
+  <div class="trust-strip" aria-label="Why shop here">
+    <div><b>Real gold &amp; sterling silver</b>Fine jewelry only in this catalog, metal shown on every piece.</div>
+    <div><b>Insured, signature shipping</b>Generally processed within two business days in the United States.</div>
+    <div><b>Christmas timing, plainly</b>Order now for the best chance. Delivery by Christmas is not guaranteed.</div>
+    <div><b>Help choosing</b>Use Customer Service on this page for budget, metal and category help.</div>
+  </div>
+
+  <section id="budget" aria-labelledby="budget-h">
+    <h2 class="sec" id="budget-h">Christmas Gifts by Budget</h2>
+    <p class="lede">Start with what you want to spend, the way the big online jewelers do it. Every price is the actual listed price, with no invented sale or clearance discount.</p>
+    <div class="budget-grid">
+      <button type="button" class="budget-card" data-budget="under100"><h3>Under $100</h3><p id="budgetUnder100">Sterling silver gifts and stocking-size pieces.</p></button>
+      <button type="button" class="budget-card" data-budget="100to250"><h3>$100–$250</h3><p id="budget100to250">Silver pieces and entry fine-jewelry gifts.</p></button>
+      <button type="button" class="budget-card" data-budget="250to500"><h3>$250–$500</h3><p id="budget250to500">Real gold pieces and stronger gift choices.</p></button>
+    </div>
+  </section>
 
   <!-- Christmas Fine Jewelry -->
   <section id="sale" aria-labelledby="sale-h">
@@ -264,12 +296,24 @@
     <h2 class="sec" id="shop-h">Shop Jewelry</h2>
     <div class="shop-tools">
       <input class="search" id="q" type="search" placeholder="Search jewelry — try ‘earrings’, ‘necklace’, ‘ring’, ‘bracelet’, ‘pendant’…" aria-label="Search products" />
-      <div class="chips" id="chips" role="group" aria-label="Filter by department"></div>
+      <div class="tool-row"><span class="tool-label">Category</span><div class="chips" id="chips" role="group" aria-label="Filter by category"></div></div>
+      <div class="tool-row"><span class="tool-label">Budget</span><div class="chips" id="priceChips" role="group" aria-label="Filter by budget"></div></div>
+      <div class="tool-row"><span class="tool-label">Metal</span><div class="chips" id="metalChips" role="group" aria-label="Filter by metal"></div>
+      <label class="tool-label" for="sortSel">Sort</label><select class="sort" id="sortSel"><option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div>
     </div>
     <p class="countline" id="countLine">Loading products…</p>
     <div class="grid" id="grid"></div>
     <div class="empty" id="emptyBox" hidden>No products match your search.</div>
     <div class="more-row"><button class="btn ghost" id="moreBtn" type="button" hidden>See All</button></div>
+  </section>
+
+  <section id="help" aria-labelledby="help-h">
+    <h2 class="sec" id="help-h">Choosing a Jewelry Gift</h2>
+    <div class="cols">
+      <div class="panel"><h3>Check the details in the name</h3><p>Ring size, chain length and small or large options are shown in many product names. If a piece says pendant only, a chain is not included unless the name says necklace.</p></div>
+      <div class="panel"><h3>Gold or sterling silver?</h3><p>Sterling silver makes a smaller budget go further. Real gold starts higher in this catalog, so the $250–$500 budget is where most affordable gold gifts sit.</p></div>
+      <div class="panel"><h3>Shipping for Christmas</h3><p>Orders are generally processed within two business days and shipped fully insured by FedEx or UPS with a signature required. That signature protects the piece, so plan for someone to be available. Delivery by Christmas is not guaranteed.</p></div>
+    </div>
   </section>
 
 </main>
@@ -287,7 +331,7 @@
 <script>
 (function(){
   "use strict";
-  var PRODUCTS = [], dept = "All", shown = 48, PAGE = 48;
+  var PRODUCTS = [], dept = "All", priceBand = "all", metal = "All", sortMode = "featured", shown = 48, PAGE = 48;
   var DS_RE = /(gold (dipped|plated|filled)|crystal|\bCZ\b|cubic zirconia|pearl|stainless steel|rhinestone|pav[eé]|monogram|\binitial\b|quatrefoil|turquoise|opal|mother of pearl|jade|agate|onyx|amethyst|quartz|moonstone|carnelian|hematite|malachite|lapis|garnet|topaz|sapphire|emerald|ruby|coral|abalone|tiger'?s eye)/i;
   var SALE_MAX = 20;
   var DEPTS = ["All","Earrings","Necklaces","Rings","Bracelets","Pendants"];
@@ -330,14 +374,15 @@
   }
 
   function cardHTML(p){
-    var tags = "";
+    var tags = p.metal ? '<span class="tag metal">'+esc(p.metal)+'</span>' : "";
+    var note = /pendant only/i.test(p.name||"") ? '<div class="card-note">Pendant only — chain not included.</div>' : "";
     
     return '<article class="card">' +
       '<div class="ph"><img src="'+esc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.parentNode.style.display=\'none\'" /></div>' +
       '<div class="nm">'+esc(p.name)+'</div>' +
       (tags ? '<div class="tags">'+tags+'</div>' : '') +
       '<div class="price">'+(p.was_price ? '<span class="was">$'+esc(p.was_price)+'</span> ' : '')+'$'+esc(p.price)+'</div>' +
-      '<div class="meta">'+esc(p.dept)+' · '+esc(p.cat)+'</div>' +
+      '<div class="meta">'+esc(p.dept)+' · '+esc(p.cat)+'</div>' + note +
       '<div class="buy">' + (p.payment_link ? '<a href="'+esc(p.payment_link)+'" target="_blank" rel="noopener">Buy</a>' : '<button type="button" data-buy data-name="'+esc(p.name)+'" data-price="'+esc(p.price)+'" data-sku="'+esc(p.sku||"")+'">Buy</button>') + '</div>' +
       '</article>';
   }
@@ -347,9 +392,36 @@
     return PRODUCTS.filter(function(p){
       
       if (dept !== "All"){ if (!inCategory(p, dept)) return false; }
-      if (q && (p.name+" "+p.dept+" "+p.cat+" "+p.sku+" "+p.source).toLowerCase().indexOf(q) === -1) return false;
+      var price = parseFloat(p.price) || 0;
+      if (priceBand === "under100" && price >= 100) return false;
+      if (priceBand === "100to250" && (price < 100 || price > 250)) return false;
+      if (priceBand === "250to500" && (price < 250 || price > 500)) return false;
+      if (priceBand === "over500" && price <= 500) return false;
+      if (metal !== "All" && p.metal !== metal) return false;
+      if (q && (p.name+" "+p.dept+" "+p.cat+" "+p.sku+" "+p.source+" "+(p.metal||"")).toLowerCase().indexOf(q) === -1) return false;
       return true;
+    }).sort(function(a,b){
+      if (sortMode === "low") return (parseFloat(a.price)||0) - (parseFloat(b.price)||0);
+      if (sortMode === "high") return (parseFloat(b.price)||0) - (parseFloat(a.price)||0);
+      return 0;
     });
+  }
+  function buildToolChips(){
+    var prices = [["all","All budgets"],["under100","Under $100"],["100to250","$100–$250"],["250to500","$250–$500"],["over500","Over $500"]];
+    document.getElementById("priceChips").innerHTML = prices.map(function(x){ return '<button type="button" class="chip" data-price="'+x[0]+'" aria-pressed="'+(x[0]===priceBand)+'">'+x[1]+'</button>'; }).join("");
+    var metals = ["All","Gold","Sterling Silver"];
+    document.getElementById("metalChips").innerHTML = metals.map(function(x){ return '<button type="button" class="chip" data-metal="'+esc(x)+'" aria-pressed="'+(x===metal)+'">'+esc(x)+'</button>'; }).join("");
+    document.querySelectorAll("[data-price]").forEach(function(b){ b.addEventListener("click", function(){ priceBand=this.getAttribute("data-price"); shown=PAGE; buildToolChips(); render(); }); });
+    document.querySelectorAll("[data-metal]").forEach(function(b){ b.addEventListener("click", function(){ metal=this.getAttribute("data-metal"); shown=PAGE; buildToolChips(); render(); }); });
+  }
+  function updateBudgetCounts(){
+    function n(fn){ return PRODUCTS.filter(fn).length; }
+    var a=n(function(p){return (parseFloat(p.price)||0)<100;});
+    var b=n(function(p){var v=parseFloat(p.price)||0;return v>=100&&v<=250;});
+    var c=n(function(p){var v=parseFloat(p.price)||0;return v>=250&&v<=500;});
+    document.getElementById("budgetUnder100").textContent = a+" pieces under $100, mostly sterling silver.";
+    document.getElementById("budget100to250").textContent = b+" pieces from $100 to $250.";
+    document.getElementById("budget250to500").textContent = c+" pieces from $250 to $500, including real gold.";
   }
 
   function buildChips(){
@@ -368,7 +440,7 @@
     var grid = document.getElementById("grid");
     grid.innerHTML = list.slice(0, shown).map(cardHTML).join("");
     document.getElementById("emptyBox").hidden = list.length !== 0;
-    document.getElementById("countLine").textContent = dept!=="All" ? dept : "Full Catalog";
+    document.getElementById("countLine").textContent = list.length+" pieces"+(dept!=="All" ? " in "+dept : "")+(metal!=="All" ? " · "+metal : "");
     document.getElementById("moreBtn").hidden = list.length <= shown;
     var buys = grid.querySelectorAll("[data-buy]");
     for (var i=0;i<buys.length;i++){ buys[i].addEventListener("click", function(){ startCheckout(this); }); }
@@ -488,6 +560,8 @@
   }
 
   document.getElementById("q").addEventListener("input", function(){ shown = PAGE; render(); });
+  document.getElementById("sortSel").addEventListener("change", function(){ sortMode=this.value; shown=PAGE; render(); });
+  document.querySelectorAll("[data-budget]").forEach(function(b){ b.addEventListener("click", function(){ priceBand=this.getAttribute("data-budget"); dept="All"; shown=PAGE; buildChips(); buildToolChips(); render(); document.getElementById("shop").scrollIntoView({behavior:"smooth"}); }); });
   document.getElementById("moreBtn").addEventListener("click", function(){ shown += PAGE; render(); });
 
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
@@ -505,7 +579,7 @@
       if (gb !== ga) return gb - ga;
       return frontScore(b) - frontScore(a);
     });
-    buildChips(); buildSale(); buildCategorySections(); buildGifts(); buildSpecial(); buildDepts(); render();
+    buildChips(); buildToolChips(); updateBudgetCounts(); buildSale(); buildCategorySections(); buildGifts(); buildSpecial(); buildDepts(); render();
   }).catch(function(){
     document.getElementById("countLine").textContent = "The catalogue could not be loaded. Please refresh the page to try again.";
   });
