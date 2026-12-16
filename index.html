@@ -55,7 +55,7 @@
 
   /* Hero */
   .hero{position:relative;overflow:hidden;background:#2A1219}
-  .hero video,.hero .poster{width:100%;height:min(74vh,560px);object-fit:cover;display:block}
+  .hero video,.hero .poster{width:100%;height:min(56vh,440px);object-fit:cover;display:block}
   .hero .poster{display:none}
   .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,13,24,.18) 40%,rgba(42,13,24,.72));display:flex;align-items:flex-end}
   .hero-in{padding-top:34px;padding-bottom:40px;color:#FFF6F8;width:100%}
@@ -192,17 +192,14 @@
   <img class="poster" id="heroPoster" src="assets/hero-poster.jpg" alt="Inside The Crystal Camellia gift shop — candles, gift sets, jewelry, headphones, gift boxes, pajamas, a Christmas tree and perfume" />
   <div class="shade">
     <div class="wrap hero-in">
-      <h1>Gold, sterling silver, diamond, and gemstone jewelry.</h1>
+      <h1>Christmas gifts they&rsquo;ll actually wear &mdash; starting under $100.</h1>
+      <p>Necklaces, pendants, bracelets and rings in real gold and sterling silver, affordable pieces first. Every price is the actual listed price &mdash; no invented sale. Shipped fully insured with a signature required; delivery by Christmas is not guaranteed, so order now for the best chance.</p>
       <div class="hero-cta">
-        <a class="btn" href="#budget">Gifts by Budget</a>
-        <a class="btn ghost" href="#sale">Affordable Fine Jewelry</a>
-        <a class="btn ghost" href="#gifts">Christmas Gifts</a>
-        <a class="btn ghost" href="#special">Special Pieces</a>
-        <a class="btn ghost" href="#earrings">Earrings</a>
-        <a class="btn ghost" href="#necklaces">Necklaces</a>
-        <a class="btn ghost" href="#rings">Rings</a>
+        <button type="button" class="btn" data-budget="under100">Gifts Under $100</button>
+        <button type="button" class="btn ghost" data-budget="100to250">$100&ndash;$250 Gifts</button>
+        <a class="btn ghost" href="#necklaces">Necklaces &amp; Pendants</a>
         <a class="btn ghost" href="#bracelets">Bracelets</a>
-        <a class="btn ghost" href="#pendants">Pendants</a>
+        <a class="btn ghost" href="#rings">Rings</a>
       </div>
     </div>
   </div>
@@ -211,16 +208,9 @@
 <main class="wrap">
 
 
-  <div class="trust-strip" aria-label="Why shop here">
-    <div><b>Real gold &amp; sterling silver</b>Fine jewelry only in this catalog, metal shown on every piece.</div>
-    <div><b>Insured, signature shipping</b>Generally processed within two business days in the United States.</div>
-    <div><b>Christmas timing, plainly</b>Order now for the best chance. Delivery by Christmas is not guaranteed.</div>
-    <div><b>Help choosing</b>Use Customer Service on this page for budget, metal and category help.</div>
-  </div>
-
   <section id="budget" aria-labelledby="budget-h">
     <h2 class="sec" id="budget-h">Christmas Gifts by Budget</h2>
-    <p class="lede">Start with what you want to spend, the way the big online jewelers do it. Every price is the actual listed price, with no invented sale or clearance discount.</p>
+    <p class="lede">Start with what you want to spend. The gift picks below run affordable first &mdash; under $100, then $100&ndash;$250, then a few real gold pieces. Every price is the actual listed price, with no invented sale or clearance discount.</p>
     <div class="budget-grid">
       <button type="button" class="budget-card" data-budget="under100"><h3>Under $100</h3><p id="budgetUnder100">Sterling silver gifts and stocking-size pieces.</p></button>
       <button type="button" class="budget-card" data-budget="100to250"><h3>$100–$250</h3><p id="budget100to250">Silver pieces and entry fine-jewelry gifts.</p></button>
@@ -231,47 +221,55 @@
   <!-- Christmas Fine Jewelry -->
   <section id="sale" aria-labelledby="sale-h">
     <div class="sale-band">
-      <h2 class="sec" id="sale-h">Affordable Gold &amp; Sterling Silver Fine Jewelry</h2>
-      <p class="lede" style="color:var(--on-accent)">Real gold and sterling silver pieces up front at more affordable prices, with every front piece under $400 and prices shown exactly as listed. Fine jewelry from our United States supplier is generally processed within two business days and shipped fully insured by FedEx or UPS with a signature required. Delivery by Christmas is not guaranteed.</p>
+      <h2 class="sec" id="sale-h">Best Christmas Gift Picks &mdash; Affordable First</h2>
+      <p class="lede" style="color:var(--on-accent)">The pieces people actually give: heart, angel-wing, cross, infinity and love designs in necklaces, pendants, bracelets and rings &mdash; under $100 first, then $100&ndash;$250, then a few real gold gifts, nothing over $400 up front. If a piece says pendant only, the chain is not included; ring sizes are in the name, so check the size before you buy. Generally processed within two business days in the United States and shipped fully insured by FedEx or UPS with a signature required. Delivery by Christmas is not guaranteed.</p>
       <div class="grid" id="saleGrid" aria-label="Gold and sterling silver fine jewelry"></div>
     </div>
   </section>
 
-  <section id="earrings" aria-labelledby="earrings-h">
-    <h2 class="sec" id="earrings-h">Affordable Earrings</h2>
-    <p class="lede">Real gold and sterling silver earrings under $400, at the prices shown. Use the category buttons in Shop Jewelry below to see more.</p>
-    <div class="grid" id="earringsGrid" aria-label="Affordable earrings"></div>
-  </section>
+  <div class="trust-strip" aria-label="Why shop here">
+    <div><b>Real gold &amp; sterling silver</b>Fine jewelry only in this catalog, metal shown on every piece.</div>
+    <div><b>Insured, signature shipping</b>Generally processed within two business days in the United States.</div>
+    <div><b>Christmas timing, plainly</b>Order now for the best chance. Delivery by Christmas is not guaranteed.</div>
+    <div><b>Help choosing</b>Use Customer Service on this page for budget, metal and category help.</div>
+  </div>
+
+
+
+
+
 
   <section id="necklaces" aria-labelledby="necklaces-h">
-    <h2 class="sec" id="necklaces-h">Affordable Necklaces</h2>
-    <p class="lede">Real gold and sterling silver necklaces under $400, at the prices shown. Use the category buttons in Shop Jewelry below to see more.</p>
+    <h2 class="sec" id="necklaces-h">Gift Necklaces &amp; Chains</h2>
+    <p class="lede">Sterling silver chains and necklaces first, at the prices shown. A chain necklace is ready to wear; anything marked pendant only needs a chain.</p>
     <div class="grid" id="necklacesGrid" aria-label="Affordable necklaces"></div>
   </section>
-
-  <section id="rings" aria-labelledby="rings-h">
-    <h2 class="sec" id="rings-h">Affordable Rings</h2>
-    <p class="lede">Real gold and sterling silver rings under $400, at the prices shown. Use the category buttons in Shop Jewelry below to see more.</p>
-    <div class="grid" id="ringsGrid" aria-label="Affordable rings"></div>
+  <section id="pendants" aria-labelledby="pendants-h">
+    <h2 class="sec" id="pendants-h">Gift Pendants</h2>
+    <p class="lede">Heart, angel-wing and cross pendants people give at Christmas, affordable first. Pendant only means the chain is not included.</p>
+    <div class="grid" id="pendantsGrid" aria-label="Affordable pendants"></div>
   </section>
-
   <section id="bracelets" aria-labelledby="bracelets-h">
-    <h2 class="sec" id="bracelets-h">Affordable Bracelets</h2>
-    <p class="lede">Real gold and sterling silver bracelets under $400, at the prices shown. Use the category buttons in Shop Jewelry below to see more.</p>
+    <h2 class="sec" id="bracelets-h">Gift Bracelets</h2>
+    <p class="lede">Bracelets make an easy gift &mdash; no ring size to guess. These are the affordable sterling silver bracelets in the catalog; gold bracelets are in Shop Jewelry below at higher prices.</p>
     <div class="grid" id="braceletsGrid" aria-label="Affordable bracelets"></div>
   </section>
-
-  <section id="pendants" aria-labelledby="pendants-h">
-    <h2 class="sec" id="pendants-h">Affordable Pendants</h2>
-    <p class="lede">Real gold and sterling silver pendants under $400, at the prices shown. Use the category buttons in Shop Jewelry below to see more.</p>
-    <div class="grid" id="pendantsGrid" aria-label="Affordable pendants"></div>
+  <section id="rings" aria-labelledby="rings-h">
+    <h2 class="sec" id="rings-h">Gift Rings</h2>
+    <p class="lede">Heart, love and infinity rings, affordable first. Check the ring size in the name before you buy.</p>
+    <div class="grid" id="ringsGrid" aria-label="Affordable rings"></div>
+  </section>
+  <section id="earrings" aria-labelledby="earrings-h">
+    <h2 class="sec" id="earrings-h">Earrings</h2>
+    <p class="lede">More earrings in Shop Jewelry below, at the prices shown.</p>
+    <div class="grid" id="earringsGrid" aria-label="Affordable earrings"></div>
   </section>
 
   <!-- Christmas Gifts — real gift items in the store -->
   <section id="gifts" aria-labelledby="gs-h">
     <div class="xmas-band">
-      <h2 class="sec" id="gs-h">Christmas Gifts</h2>
-      <p class="lede">More affordable real gold and sterling silver pieces suitable for Christmas giving, at the prices shown.</p>
+      <h2 class="sec" id="gs-h">More Gift Picks Under $250</h2>
+      <p class="lede">More necklaces, pendants, bracelets and rings for Christmas giving, all under $250 and shown at the actual listed price.</p>
       <div class="grid" id="giftGrid" aria-label="Christmas gift items"></div>
     </div>
   </section>
@@ -279,8 +277,8 @@
 <!-- Special Pieces — standout real gold & sterling silver -->
   <section id="special" aria-labelledby="sp-h">
     <div class="special-band">
-      <h2 class="sec" id="sp-h">Special Pieces</h2>
-      <p class="lede">Selected 14K gold and sterling silver jewelry.</p>
+      <h2 class="sec" id="sp-h">Special Pieces Under $400</h2>
+      <p class="lede">Selected gold and sterling silver jewelry for a bigger gift, still under $400 up front. Higher-priced pieces are in Shop Jewelry below.</p>
       <div class="grid" id="specialGrid" aria-label="Selected fine jewelry"></div>
     </div>
   </section>
@@ -482,16 +480,67 @@
     if (/marijuana|toe ring|baby ring|airplane|strawberry|soccer|freemason|medical doctor|firefighter|state map|scimitar|enamel fruit|hairdresser|tennis racket|skull|tiger ring|egyptian ankh|iced-out|sugar skull|ace of spades|mechanic wrench|basketball|football|baby|personalized|pentagram|poodle|frog charm|corn charm|paintbrush/i.test(p.name||"")) return false;
     return p.metal === "Gold" || p.metal === "Sterling Silver";
   }
+// Christmas gift picks: the pieces people actually give (heart, angel,
+  // cross, infinity, love) in necklaces/pendants, bracelets and rings.
+  // Earrings and Christmas-themed/niche pieces stay off the front; they are
+  // still in Shop Jewelry. Affordable bands first, nothing over $400.
+  var GIFT_BAD_RE = /marijuana|toe ring|\bbaby\b|airplane|strawberry|soccer|freemason|medical|firefighter|state map|scimitar|enamel fruit|hairdresser|tennis|skull|tiger|ankh|iced-out|sugar skull|ace of spades|wrench|basketball|football|personalized|pentagram|poodle|\bfrog\b|corn charm|paintbrush|earring|ear cuff|\bstuds?\b|christmas|santa|snowflake|reindeer|star of david|\bchai\b|jewish|menorah|islamic|hindu|ganesh|\bohm\b|buddhist|zen circle|saint|patron|jesus|christ|ichthus|catholic|inri|baptism|lords prayer|eye of horus|scarab|anubis|egyptian|zodiac|custom|engrav|fingerprint|\(jan\)|engagement|proposal|solitaire|wedding band|\bmen's|truck|\blion\b|eagle|sheriff|\barmy\b|air force|map pendant|country pendant|syria|lebanon|puerto rico|snake|money|dollar sign|sword|paint roller|hockey|baseball|sea bass|anchor|nautical|mariner|evil eye|treble clef|lightning|thunder|elephant|dolphin|cat symbol|\bflag\b|eighth note|crown|tiara|signet|aztec|mayan|lebanese|torii|in god we trust|united states|jerusalem|pyramid|heartbeat|ekg/i;
+  function isGiftable(p){
+    var price = parseFloat(p.price) || 0;
+    if (!p.fine_jewelry || p.source !== "Big Boss Jewelers" || !p.img || price > 400) return false;
+    if (GIFT_BAD_RE.test(p.name||"")) return false;
+    if (!/necklace|pendant|bracelet|bangle|\bring\b|band/i.test(p.name||"")) return false;
+    return p.metal === "Gold" || p.metal === "Sterling Silver";
+  }
+  function giftCat(p){
+    var n = p.name || "";
+    if (/bracelet|bangle/i.test(n)) return "Bracelets";
+    if (/necklace|pendant/i.test(n)) return "Necklaces";
+    return "Rings";
+  }
+  function giftScore(p){
+    var n = p.name || "", score = 0;
+    if (/heart|love|infinity/i.test(n)) score += 30;
+    if (/angel|cross|tree of life|lotus|moon|butterfly|flower|claddagh/i.test(n)) score += 20;
+    if (giftCat(p) === "Bracelets") score += 25;
+    if (/chain/i.test(n) && !/pendant only/i.test(n)) score += 25;
+    if (/pendant only/i.test(n)) score -= 15;
+    if (/cubic zirconia|\bCZ\b/i.test(n)) score -= 10;
+    if (/diamond(?! cut)|amethyst|ruby|topaz|garnet|sapphire|emerald|opal|turquoise|onyx/i.test(n)) score += 10;
+    return score;
+  }
+  // Balanced picks inside one budget band, displayed cheapest first.
+  function giftPicksBand(lo, hi, count, excludeFeatured){
+    var pool = PRODUCTS.filter(function(p){
+      var price = parseFloat(p.price) || 0;
+      return isGiftable(p) && price >= lo && price <= hi && !(excludeFeatured && FEATURED_SKUS[p.sku]);
+    });
+    var queues = {Necklaces:[], Bracelets:[], Rings:[]};
+    pool.forEach(function(p){ queues[giftCat(p)].push(p); });
+    Object.keys(queues).forEach(function(c){
+      queues[c].sort(function(a,b){ return giftScore(b)-giftScore(a) || (parseFloat(a.price)||0)-(parseFloat(b.price)||0); });
+    });
+    var order = ["Necklaces","Bracelets","Necklaces","Rings"], picks = [], i = 0;
+    while (picks.length < count && (queues.Necklaces.length || queues.Bracelets.length || queues.Rings.length)){
+      var c = order[i % order.length]; i++;
+      if (queues[c].length) picks.push(queues[c].shift());
+    }
+    return picks.sort(function(a,b){ return (parseFloat(a.price)||0)-(parseFloat(b.price)||0); });
+  }
   function buildCategorySections(){
-    ["Earrings","Necklaces","Rings","Bracelets","Pendants"].forEach(function(cat){
-      var pool = PRODUCTS.filter(function(p){ return inCategory(p, cat) && isAffordable(p); });
-      var gold = pool.filter(function(p){ return p.metal === "Gold"; }).sort(function(a,b){ return frontScore(b)-frontScore(a); });
-      var silver = pool.filter(function(p){ return p.metal === "Sterling Silver"; }).sort(function(a,b){ return frontScore(b)-frontScore(a); });
-      var picks = [], gi = 0, si = 0;
-      while (picks.length < 8 && (gi < gold.length || si < silver.length)){
-        if (gi < gold.length && picks.length < 8) picks.push(gold[gi++]);
-        if (si < silver.length && picks.length < 8) picks.push(silver[si++]);
+    ["Necklaces","Pendants","Bracelets","Rings","Earrings"].forEach(function(cat){
+      var pool;
+      if (cat === "Earrings"){
+        pool = PRODUCTS.filter(function(p){
+          return inCategory(p, cat) && isAffordable(p) &&
+            !/christmas|santa|snowflake|reindeer|strawberry|shark|smiley|whale|jesus|star of david|eye of horus/i.test(p.name||"");
+        });
+      } else {
+        pool = PRODUCTS.filter(function(p){ return inCategory(p, cat) && isGiftable(p); });
       }
+      var picks = pool.slice().sort(function(a,b){
+        return (parseFloat(a.price)||0)-(parseFloat(b.price)||0) || giftScore(b)-giftScore(a);
+      }).slice(0, 8);
       var grid = document.getElementById(cat.toLowerCase()+"Grid");
       if (!grid) return;
       grid.innerHTML = picks.map(cardHTML).join("");
@@ -529,7 +578,7 @@
     return picks;
   }
   function buildGifts(){
-    var gifts = goodPicks(12, true);
+    var gifts = giftPicksBand(0, 99.99, 8, true).concat(giftPicksBand(100, 250, 4, true));
     gifts.forEach(function(p){ FEATURED_SKUS[p.sku] = true; });
     document.getElementById("giftGrid").innerHTML = gifts.map(cardHTML).join("");
     var buys = document.querySelectorAll("#giftGrid [data-buy]");
@@ -552,7 +601,9 @@
   }
 
   function buildSale(){
-    var sale = goodPicks(20, false);
+    var sale = giftPicksBand(0, 99.99, 10, false)
+      .concat(giftPicksBand(100, 250, 6, false))
+      .concat(giftPicksBand(250.01, 400, 4, false));
     sale.forEach(function(p){ FEATURED_SKUS[p.sku] = true; });
     document.getElementById("saleGrid").innerHTML = sale.map(cardHTML).join("");
     var buys = document.querySelectorAll("#saleGrid [data-buy]");
@@ -575,9 +626,12 @@
   buildDepts();
   fetch("products-live.json").then(function(r){ if(!r.ok) throw new Error("load"); return r.json(); }).then(function(d){
     PRODUCTS = d.slice().sort(function(a,b){
-      var ga = isGoodFront(a) ? 1 : 0, gb = isGoodFront(b) ? 1 : 0;
+      var ga = isGiftable(a) ? 1 : 0, gb = isGiftable(b) ? 1 : 0;
       if (gb !== ga) return gb - ga;
-      return frontScore(b) - frontScore(a);
+      if (ga && gb) return (parseFloat(a.price)||0) - (parseFloat(b.price)||0);
+      var fa = isGoodFront(a) ? 1 : 0, fb = isGoodFront(b) ? 1 : 0;
+      if (fb !== fa) return fb - fa;
+      return (parseFloat(a.price)||0) - (parseFloat(b.price)||0);
     });
     buildChips(); buildToolChips(); updateBudgetCounts(); buildSale(); buildCategorySections(); buildGifts(); buildSpecial(); buildDepts(); render();
   }).catch(function(){
