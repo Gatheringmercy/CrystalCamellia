@@ -1,21 +1,17 @@
 {
- "total_live": 644,
- "by_dept": {
-  "Jewelry": 629,
-  "Christmas Gifts": 7,
-  "For Men": 8
- },
- "by_source": {
-  "Wona Trading": 143,
-  "A La Mode": 1,
-  "Big Boss Jewelers": 500
- },
- "fine_jewelry_big_boss": 500,
- "price_verified": 559,
- "price_to_verify": 85,
- "retail_range": [
-  31.99,
-  1876.99
- ],
- "note": "2026-12-07 move: 130 non-jewelry items moved out to Little Luxuries Emporium (Mercy: Camellia must look like a regular fine jewelry store). Moved: scarves 24, keychains 14, hair accessories 13, hats 12, belts 11, watches 10, beach hats/bags/towel/cover-up 10, purses 9, sunglasses 6, blankets 6, slippers 4, Christmas blankets+cap 3, socks 1, earmuffs 1, tumblers 1, leg warmers 1, monogram blanket 1, golf keychain 1, collar insert 1, headband/scarf 1. 128 of the 130 were already in Little Luxuries; only 2 were newly added there. 10 jewelry pieces miscategorized under Accessories dept reclassified to Jewelry (dept+cat). No prices changed."
+  "total_live": 500,
+  "by_dept": {
+    "Jewelry": 500
+  },
+  "by_source": {
+    "Big Boss Jewelers": 500
+  },
+  "fine_jewelry_big_boss": 500,
+  "price_verified": 500,
+  "price_to_verify": 0,
+  "retail_range": [
+    31.99,
+    1876.99
+  ],
+  "note": "2026-12-16 Mercy: removed 57 cheap + 87 Wona/A La Mode costume; 500 Big Boss fine jewelry only. No flash sale claim."
 }

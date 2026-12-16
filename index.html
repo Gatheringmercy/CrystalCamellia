@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>The Crystal Camellia — Gold, Silver & Gemstone Jewelry</title><meta name="description" content="Christmas Flash Sale: real 10K/14K gold, sterling silver and gemstone jewelry from a survivor-owned store."><meta property="og:title" content="The Crystal Camellia Christmas Flash Sale"><meta property="og:description" content="Gold, silver and gemstone gifts that carry a story.">
+<title>The Crystal Camellia — Gold, Silver & Gemstone Jewelry</title><meta name="description" content="Christmas fine jewelry: real 10K/14K gold, sterling silver and gemstone jewelry from a survivor-owned store."><meta property="og:title" content="The Crystal Camellia — Christmas Fine Jewelry"><meta property="og:description" content="Gold, silver and gemstone gifts that carry a story.">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -159,7 +159,7 @@
 </head>
 <body>
 
-<div class="xmas-ribbon">★ Christmas at The Crystal Camellia — <b>Flash Sale on now</b> ★</div>
+<div class="xmas-ribbon">★ Christmas at The Crystal Camellia — <b>Fine jewelry gifts</b> ★</div>
 
 <video class="bg-video" id="bgVideo" src="assets/bg-diamonds.mp4" muted loop autoplay playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
 <div class="bg-tint" aria-hidden="true"></div>
@@ -168,7 +168,7 @@
   <div class="wrap topbar-in">
     <a class="wordmark" href="#top">The Crystal Camellia<small>A gift site — gifts for everybody</small></a>
     <div class="top-actions">
-      <span class="pill">Christmas Flash Sale · Live now</span>
+      <span class="pill">Christmas Fine Jewelry</span>
       <a class="btn" href="#shop" style="min-height:40px;padding:8px 16px">Shop the store</a>
     </div>
   </div>
@@ -181,7 +181,7 @@
     <div class="wrap hero-in">
       <h1>Christmas gifts for everybody.</h1>
       <div class="hero-cta">
-        <a class="btn" href="#sale">Shop the Christmas Sale</a>
+        <a class="btn" href="#sale">Shop Christmas Gifts</a>
         <a class="btn ghost" href="#gifts">Christmas Gifts</a>
         <a class="btn ghost" href="#special">Special Pieces</a>
       </div>
@@ -191,12 +191,12 @@
 
 <main class="wrap">
 
-  <!-- Christmas Flash Sale -->
+  <!-- Christmas Fine Jewelry -->
   <section id="sale" aria-labelledby="sale-h">
     <div class="sale-band">
-      <h2 class="sec" id="sale-h">Christmas Flash Sale</h2>
-      <p class="lede" style="color:var(--on-accent)">Every jewelry sale piece in the store, all on one page — the lowest prices we have, for Christmas.</p>
-      <div class="grid" id="saleGrid" aria-label="Sale and blowout picks"></div>
+      <h2 class="sec" id="sale-h">Christmas Fine Jewelry Gifts</h2>
+      <p class="lede" style="color:var(--on-accent)">Real gold, sterling silver, diamond and gemstone pieces for Christmas gifting.</p>
+      <div class="grid" id="saleGrid" aria-label="Christmas fine jewelry picks"></div>
     </div>
   </section>
 
@@ -254,14 +254,12 @@
   var PRODUCTS = [], dept = "All", shown = 48, PAGE = 48;
   var DS_RE = /(gold (dipped|plated|filled)|crystal|\bCZ\b|cubic zirconia|pearl|stainless steel|rhinestone|pav[eé]|monogram|\binitial\b|quatrefoil|turquoise|opal|mother of pearl|jade|agate|onyx|amethyst|quartz|moonstone|carnelian|hematite|malachite|lapis|garnet|topaz|sapphire|emerald|ruby|coral|abalone|tiger'?s eye)/i;
   var SALE_MAX = 20;
-  var DEPTS = ["All","Christmas Flash Sale","Designer Style","Jewelry","Accessories","Gift Sets","Bath, Body & Massage","Home & Comfort","Christmas Gifts","Pajamas & Loungewear","For Men"];
+  var DEPTS = ["All","Jewelry","Accessories","Gift Sets","Bath, Body & Massage","Home & Comfort","Christmas Gifts","Pajamas & Loungewear","For Men"];
 
   var DEPARTMENTS = [
-    {name:"Christmas Flash Sale", target:"Lowest prices in the store", vendor:"All 56 jewelry sale pieces — the cheapest in the store", filter:"Christmas Flash Sale", sale:true},
-    {name:"Christmas Gifts", target:"Gift-ready for Christmas", vendor:"Festive jewelry for Christmas", filter:"Christmas Gifts", inCount:7},
-    {name:"Jewelry", target:"Real gold & sterling silver, plus designer fashion", vendor:"Big Boss Jewelers (fine jewelry) · Wona Trading (New York) · A La Mode (California)", filter:"Jewelry", inCount:629},
-    {name:"For Men", target:"Men's pieces", vendor:"Chains, rings and gifts for men", filter:"For Men", inCount:8}
-  ];
+    {name:"Christmas Gifts", target:"Fine jewelry for Christmas", vendor:"Big Boss Jewelers fine jewelry", filter:"Jewelry", inCount:500},
+    {name:"Jewelry", target:"Real gold, sterling silver, diamond and gemstone", vendor:"Big Boss Jewelers fine jewelry", filter:"Jewelry", inCount:500},
+      ];
 
   function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
   function isDS(p){ return DS_RE.test(p.name||""); }
@@ -294,8 +292,7 @@
 
   function cardHTML(p){
     var tags = "";
-    if (isSale(p)) tags += '<span class="tag sale">Flash Sale</span>';
-    if (isDS(p)) tags += '<span class="tag ds">Designer Style</span>';
+    
     return '<article class="card">' +
       '<div class="ph"><img src="'+esc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.parentNode.style.display=\'none\'" /></div>' +
       '<div class="nm">'+esc(p.name)+'</div>' +
@@ -309,9 +306,8 @@
   function currentList(){
     var q = (document.getElementById("q").value||"").trim().toLowerCase();
     return PRODUCTS.filter(function(p){
-      if (dept === "Christmas Flash Sale"){ if (!isSale(p)) return false; }
-      else if (dept === "Designer Style"){ if (!isDS(p)) return false; }
-      else if (dept !== "All"){ if (p.dept !== dept) return false; }
+      
+      if (dept !== "All"){ if (p.dept !== dept) return false; }
       if (q && (p.name+" "+p.dept+" "+p.cat+" "+p.sku+" "+p.source).toLowerCase().indexOf(q) === -1) return false;
       return true;
     });
@@ -320,7 +316,7 @@
   function buildChips(){
     var box = document.getElementById("chips");
     box.innerHTML = DEPTS.map(function(d){
-      var n = d==="All" ? PRODUCTS.length : (d==="Christmas Flash Sale" ? PRODUCTS.filter(isSale).length : (d==="Designer Style" ? PRODUCTS.filter(isDS).length : PRODUCTS.filter(function(p){return p.dept===d;}).length));
+      var n = d==="All" ? PRODUCTS.length : PRODUCTS.filter(function(p){return p.dept===d;}).length;
       if (d!=="All" && n===0) return "";
       return '<button type="button" class="chip" data-dept="'+esc(d)+'" aria-pressed="'+(d===dept)+'">'+esc(d)+' <span class="c">'+n+'</span></button>';
     }).join("");
@@ -379,7 +375,7 @@
   }
 
   function buildSale(){
-    var sale = PRODUCTS.filter(isFrontSale).slice().sort(function(a,b){ return parseFloat(a.price) - parseFloat(b.price); });
+    var sale = PRODUCTS.filter(function(p){return parseFloat(p.price)<=250;}).slice().sort(function(a,b){ return parseFloat(a.price) - parseFloat(b.price); }).slice(0,20);
     document.getElementById("saleGrid").innerHTML = sale.map(cardHTML).join("");
     var buys = document.querySelectorAll("#saleGrid [data-buy]");
     for (var i=0;i<buys.length;i++){ buys[i].addEventListener("click", function(){ startCheckout(this); }); }
@@ -397,7 +393,7 @@
   }
 
   buildDepts();
-  fetch("products-live.json") /* GO-LIVE 2026-12-07: 455 items — 274 Wona/A La Mode (photo-rule clean) + 181 Big Boss fine jewelry. */.then(function(r){ if(!r.ok) throw new Error("load"); return r.json(); }).then(function(d){
+  fetch("products-live.json").then(function(r){ if(!r.ok) throw new Error("load"); return r.json(); }).then(function(d){
     PRODUCTS = d; buildChips(); buildSale(); buildGifts(); buildSpecial(); buildDepts(); render();
   }).catch(function(){
     document.getElementById("countLine").textContent = "The catalogue could not be loaded. Please refresh the page to try again.";
