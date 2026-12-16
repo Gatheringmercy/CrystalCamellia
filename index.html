@@ -194,8 +194,8 @@
   <!-- Christmas Fine Jewelry -->
   <section id="sale" aria-labelledby="sale-h">
     <div class="sale-band">
-      <h2 class="sec" id="sale-h">Gold &amp; Sterling Silver Fine Jewelry</h2>
-      <p class="lede" style="color:var(--on-accent)">Real gold and sterling silver pieces up front, at the prices shown. Fine jewelry from our United States supplier is generally processed within two business days and shipped fully insured by FedEx or UPS with a signature required. Delivery by Christmas is not guaranteed.</p>
+      <h2 class="sec" id="sale-h">Affordable Gold &amp; Sterling Silver Fine Jewelry</h2>
+      <p class="lede" style="color:var(--on-accent)">Real gold and sterling silver pieces up front at more affordable prices, with every front piece under $400 and prices shown exactly as listed. Fine jewelry from our United States supplier is generally processed within two business days and shipped fully insured by FedEx or UPS with a signature required. Delivery by Christmas is not guaranteed.</p>
       <div class="grid" id="saleGrid" aria-label="Gold and sterling silver fine jewelry"></div>
     </div>
   </section>
@@ -204,7 +204,7 @@
   <section id="gifts" aria-labelledby="gs-h">
     <div class="xmas-band">
       <h2 class="sec" id="gs-h">Christmas Gifts</h2>
-      <p class="lede">More real gold and sterling silver pieces suitable for Christmas giving, at the prices shown.</p>
+      <p class="lede">More affordable real gold and sterling silver pieces suitable for Christmas giving, at the prices shown.</p>
       <div class="grid" id="giftGrid" aria-label="Christmas gift items"></div>
     </div>
   </section>
@@ -357,17 +357,17 @@
   function isGoodFront(p){
     var price = parseFloat(p.price) || 0;
     if (!p.fine_jewelry || p.source !== "Big Boss Jewelers" || !p.img) return false;
-    if (/marijuana|toe ring|baby ring|airplane|strawberry|soccer|freemason|medical doctor|firefighter|state map|scimitar|enamel fruit|hairdresser|tennis racket|skull|tiger ring|egyptian ankh|iced-out|sugar skull|ace of spades|mechanic wrench|basketball/i.test(p.name||"")) return false;
-    if (p.metal === "Gold") return price >= 475 && price <= 1650;
-    if (p.metal === "Sterling Silver") return price >= 120 && price <= 525;
+    if (/marijuana|toe ring|baby ring|airplane|strawberry|soccer|freemason|medical doctor|firefighter|state map|scimitar|enamel fruit|hairdresser|tennis racket|skull|tiger ring|egyptian ankh|iced-out|sugar skull|ace of spades|mechanic wrench|basketball|football|baby|personalized|pentagram|poodle|frog charm|corn charm|paintbrush/i.test(p.name||"")) return false;
+    if (p.metal === "Gold") return price >= 250 && price <= 400;
+    if (p.metal === "Sterling Silver") return price >= 40 && price <= 175;
     return false;
   }
   function frontScore(p){
-    var n = p.name || "", score = (parseFloat(p.price) || 0) * (p.metal === "Sterling Silver" ? 1.6 : 1);
-    if (/14k/i.test(n)) score += 350;
-    if (/diamond(?! cut)|sapphire|emerald|ruby|amethyst|tourmaline|topaz|garnet/i.test(n)) score += 300;
-    if (/chain|bracelet|earrings|necklace/i.test(n)) score += 120;
-    if (/cubic zirconia|\bCZ\b/i.test(n)) score -= 180;
+    var n = p.name || "", score = -(parseFloat(p.price) || 0);
+    if (/14k/i.test(n)) score += 40;
+    if (/diamond(?! cut)|sapphire|emerald|ruby|amethyst|tourmaline|topaz|garnet/i.test(n)) score += 30;
+    if (/chain|bracelet|earrings|necklace/i.test(n)) score += 15;
+    if (/cubic zirconia|\bCZ\b/i.test(n)) score -= 25;
     return score;
   }
   function goodPicks(count, excludeFeatured){
@@ -376,7 +376,6 @@
     var silver = pool.filter(function(p){ return p.metal === "Sterling Silver"; }).sort(function(a,b){ return frontScore(b)-frontScore(a); });
     var picks = [], gi = 0, si = 0;
     while (picks.length < count && (gi < gold.length || si < silver.length)){
-      if (gi < gold.length && picks.length < count) picks.push(gold[gi++]);
       if (gi < gold.length && picks.length < count) picks.push(gold[gi++]);
       if (si < silver.length && picks.length < count) picks.push(silver[si++]);
     }
