@@ -184,6 +184,11 @@
         <a class="btn" href="#sale">Gold &amp; Silver Fine Jewelry</a>
         <a class="btn ghost" href="#gifts">Christmas Gifts</a>
         <a class="btn ghost" href="#special">Special Pieces</a>
+        <a class="btn ghost" href="#earrings">Earrings</a>
+        <a class="btn ghost" href="#necklaces">Necklaces</a>
+        <a class="btn ghost" href="#rings">Rings</a>
+        <a class="btn ghost" href="#bracelets">Bracelets</a>
+        <a class="btn ghost" href="#pendants">Pendants</a>
       </div>
     </div>
   </div>
@@ -198,6 +203,36 @@
       <p class="lede" style="color:var(--on-accent)">Real gold and sterling silver pieces up front at more affordable prices, with every front piece under $400 and prices shown exactly as listed. Fine jewelry from our United States supplier is generally processed within two business days and shipped fully insured by FedEx or UPS with a signature required. Delivery by Christmas is not guaranteed.</p>
       <div class="grid" id="saleGrid" aria-label="Gold and sterling silver fine jewelry"></div>
     </div>
+  </section>
+
+  <section id="earrings" aria-labelledby="earrings-h">
+    <h2 class="sec" id="earrings-h">Affordable Earrings</h2>
+    <p class="lede">Real gold and sterling silver earrings under $400, at the prices shown. Use the category buttons in Shop Jewelry below to see more.</p>
+    <div class="grid" id="earringsGrid" aria-label="Affordable earrings"></div>
+  </section>
+
+  <section id="necklaces" aria-labelledby="necklaces-h">
+    <h2 class="sec" id="necklaces-h">Affordable Necklaces</h2>
+    <p class="lede">Real gold and sterling silver necklaces under $400, at the prices shown. Use the category buttons in Shop Jewelry below to see more.</p>
+    <div class="grid" id="necklacesGrid" aria-label="Affordable necklaces"></div>
+  </section>
+
+  <section id="rings" aria-labelledby="rings-h">
+    <h2 class="sec" id="rings-h">Affordable Rings</h2>
+    <p class="lede">Real gold and sterling silver rings under $400, at the prices shown. Use the category buttons in Shop Jewelry below to see more.</p>
+    <div class="grid" id="ringsGrid" aria-label="Affordable rings"></div>
+  </section>
+
+  <section id="bracelets" aria-labelledby="bracelets-h">
+    <h2 class="sec" id="bracelets-h">Affordable Bracelets</h2>
+    <p class="lede">Real gold and sterling silver bracelets under $400, at the prices shown. Use the category buttons in Shop Jewelry below to see more.</p>
+    <div class="grid" id="braceletsGrid" aria-label="Affordable bracelets"></div>
+  </section>
+
+  <section id="pendants" aria-labelledby="pendants-h">
+    <h2 class="sec" id="pendants-h">Affordable Pendants</h2>
+    <p class="lede">Real gold and sterling silver pendants under $400, at the prices shown. Use the category buttons in Shop Jewelry below to see more.</p>
+    <div class="grid" id="pendantsGrid" aria-label="Affordable pendants"></div>
   </section>
 
   <!-- Christmas Gifts — real gift items in the store -->
@@ -220,7 +255,7 @@
 
   <!-- Departments -->
   <section id="departments" aria-labelledby="dept-h">
-    <h2 class="sec" id="dept-h">Departments</h2>
+    <h2 class="sec" id="dept-h">Shop by Category</h2>
     <div class="depts" id="deptGrid"></div>
   </section>
 
@@ -228,7 +263,7 @@
   <section id="shop" aria-labelledby="shop-h">
     <h2 class="sec" id="shop-h">Shop Jewelry</h2>
     <div class="shop-tools">
-      <input class="search" id="q" type="search" placeholder="Search gifts — try ‘earrings’, ‘pearl’, ‘scarf’, ‘gift set’…" aria-label="Search products" />
+      <input class="search" id="q" type="search" placeholder="Search jewelry — try ‘earrings’, ‘necklace’, ‘ring’, ‘bracelet’, ‘pendant’…" aria-label="Search products" />
       <div class="chips" id="chips" role="group" aria-label="Filter by department"></div>
     </div>
     <p class="countline" id="countLine">Loading products…</p>
@@ -255,11 +290,14 @@
   var PRODUCTS = [], dept = "All", shown = 48, PAGE = 48;
   var DS_RE = /(gold (dipped|plated|filled)|crystal|\bCZ\b|cubic zirconia|pearl|stainless steel|rhinestone|pav[eé]|monogram|\binitial\b|quatrefoil|turquoise|opal|mother of pearl|jade|agate|onyx|amethyst|quartz|moonstone|carnelian|hematite|malachite|lapis|garnet|topaz|sapphire|emerald|ruby|coral|abalone|tiger'?s eye)/i;
   var SALE_MAX = 20;
-  var DEPTS = ["All","Jewelry","Accessories","Gift Sets","Bath, Body & Massage","Home & Comfort","Christmas Gifts","Pajamas & Loungewear","For Men"];
+  var DEPTS = ["All","Earrings","Necklaces","Rings","Bracelets","Pendants"];
 
   var DEPARTMENTS = [
-    {name:"Christmas Gifts", target:"Fine jewelry for Christmas", vendor:"Big Boss Jewelers fine jewelry", filter:"Jewelry", inCount:500},
-    {name:"Jewelry", target:"Real gold, sterling silver, diamond and gemstone", vendor:"Big Boss Jewelers fine jewelry", filter:"Jewelry", inCount:500},
+    {name:"Earrings", filter:"Earrings"},
+    {name:"Necklaces", filter:"Necklaces"},
+    {name:"Rings", filter:"Rings"},
+    {name:"Bracelets", filter:"Bracelets"},
+    {name:"Pendants", filter:"Pendants"},
       ];
 
   function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -308,7 +346,7 @@
     var q = (document.getElementById("q").value||"").trim().toLowerCase();
     return PRODUCTS.filter(function(p){
       
-      if (dept !== "All"){ if (p.dept !== dept) return false; }
+      if (dept !== "All"){ if (!inCategory(p, dept)) return false; }
       if (q && (p.name+" "+p.dept+" "+p.cat+" "+p.sku+" "+p.source).toLowerCase().indexOf(q) === -1) return false;
       return true;
     });
@@ -317,7 +355,7 @@
   function buildChips(){
     var box = document.getElementById("chips");
     box.innerHTML = DEPTS.map(function(d){
-      var n = d==="All" ? PRODUCTS.length : PRODUCTS.filter(function(p){return p.dept===d;}).length;
+      var n = d==="All" ? PRODUCTS.length : PRODUCTS.filter(function(p){return inCategory(p,d);}).length;
       if (d!=="All" && n===0) return "";
       return '<button type="button" class="chip" data-dept="'+esc(d)+'" aria-pressed="'+(d===dept)+'">'+esc(d)+' <span class="c">'+n+'</span></button>';
     }).join("");
@@ -351,6 +389,43 @@
       setDept(this.getAttribute("data-filter"));
       document.getElementById("shop").scrollIntoView({behavior:"smooth"});
     }); }
+  }
+
+
+  var CATEGORY_RE = {
+    "Earrings": /earrings?\b|ear cuffs?|enamel studs|classic studs/i,
+    "Necklaces": /necklace|chain/i,
+    "Rings": /\brings?\b|wedding band|double band|trinity band/i,
+    "Bracelets": /bracelet|bangle|anklet/i,
+    "Pendants": /pendant/i
+  };
+  function inCategory(p, cat){
+    if (!CATEGORY_RE[cat] || !CATEGORY_RE[cat].test(p.name||"")) return false;
+    if (cat === "Necklaces" && /bracelet|anklet/i.test(p.name||"")) return false;
+    return true;
+  }
+  function isAffordable(p){
+    var price = parseFloat(p.price) || 0;
+    if (!p.fine_jewelry || p.source !== "Big Boss Jewelers" || !p.img || price > 400) return false;
+    if (/marijuana|toe ring|baby ring|airplane|strawberry|soccer|freemason|medical doctor|firefighter|state map|scimitar|enamel fruit|hairdresser|tennis racket|skull|tiger ring|egyptian ankh|iced-out|sugar skull|ace of spades|mechanic wrench|basketball|football|baby|personalized|pentagram|poodle|frog charm|corn charm|paintbrush/i.test(p.name||"")) return false;
+    return p.metal === "Gold" || p.metal === "Sterling Silver";
+  }
+  function buildCategorySections(){
+    ["Earrings","Necklaces","Rings","Bracelets","Pendants"].forEach(function(cat){
+      var pool = PRODUCTS.filter(function(p){ return inCategory(p, cat) && isAffordable(p); });
+      var gold = pool.filter(function(p){ return p.metal === "Gold"; }).sort(function(a,b){ return frontScore(b)-frontScore(a); });
+      var silver = pool.filter(function(p){ return p.metal === "Sterling Silver"; }).sort(function(a,b){ return frontScore(b)-frontScore(a); });
+      var picks = [], gi = 0, si = 0;
+      while (picks.length < 8 && (gi < gold.length || si < silver.length)){
+        if (gi < gold.length && picks.length < 8) picks.push(gold[gi++]);
+        if (si < silver.length && picks.length < 8) picks.push(silver[si++]);
+      }
+      var grid = document.getElementById(cat.toLowerCase()+"Grid");
+      if (!grid) return;
+      grid.innerHTML = picks.map(cardHTML).join("");
+      var buys = grid.querySelectorAll("[data-buy]");
+      for (var i=0;i<buys.length;i++){ buys[i].addEventListener("click", function(){ startCheckout(this); }); }
+    });
   }
 
   var FEATURED_SKUS = {};
@@ -430,7 +505,7 @@
       if (gb !== ga) return gb - ga;
       return frontScore(b) - frontScore(a);
     });
-    buildChips(); buildSale(); buildGifts(); buildSpecial(); buildDepts(); render();
+    buildChips(); buildSale(); buildCategorySections(); buildGifts(); buildSpecial(); buildDepts(); render();
   }).catch(function(){
     document.getElementById("countLine").textContent = "The catalogue could not be loaded. Please refresh the page to try again.";
   });
