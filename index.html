@@ -181,7 +181,7 @@
     <div class="wrap hero-in">
       <h1>Gold, sterling silver, diamond, and gemstone jewelry.</h1>
       <div class="hero-cta">
-        <a class="btn" href="#sale">Shop Christmas Gifts</a>
+        <a class="btn" href="#sale">Christmas Delivery Collection</a>
         <a class="btn ghost" href="#gifts">Christmas Gifts</a>
         <a class="btn ghost" href="#special">Special Pieces</a>
       </div>
@@ -194,8 +194,8 @@
   <!-- Christmas Fine Jewelry -->
   <section id="sale" aria-labelledby="sale-h">
     <div class="sale-band">
-      <h2 class="sec" id="sale-h">Christmas Fine Jewelry Gifts</h2>
-      <p class="lede" style="color:var(--on-accent)">Real gold, sterling silver, diamond and gemstone jewelry for Christmas.</p>
+      <h2 class="sec" id="sale-h">Christmas Delivery Collection</h2>
+      <p class="lede" style="color:var(--on-accent)">Order now for Christmas. Fine jewelry from our United States supplier is generally processed within two business days and shipped fully insured by FedEx or UPS with a signature required. Delivery by Christmas is not guaranteed.</p>
       <div class="grid" id="saleGrid" aria-label="Christmas fine jewelry picks"></div>
     </div>
   </section>
@@ -376,7 +376,7 @@
   }
 
   function buildSale(){
-    var sale = PRODUCTS.filter(function(p){return parseFloat(p.price)<=250;}).slice().sort(function(a,b){ return parseFloat(a.price) - parseFloat(b.price); }).slice(0,20);
+    var sale = PRODUCTS.filter(function(p){return p.source === "Big Boss Jewelers" && parseFloat(p.price)<=250;}).slice().sort(function(a,b){ return parseFloat(a.price) - parseFloat(b.price); }).slice(0,20);
     document.getElementById("saleGrid").innerHTML = sale.map(cardHTML).join("");
     var buys = document.querySelectorAll("#saleGrid [data-buy]");
     for (var i=0;i<buys.length;i++){ buys[i].addEventListener("click", function(){ startCheckout(this); }); }
