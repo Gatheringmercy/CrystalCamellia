@@ -293,6 +293,7 @@
   <section id="shop" aria-labelledby="shop-h">
     <h2 class="sec" id="shop-h">Shop Jewelry</h2>
     <div class="shop-tools">
+      <input class="search" id="promoCode" type="text" placeholder="Discount code (if you have one)" aria-label="Discount code" autocomplete="off" style="margin-top:10px" />
       <input class="search" id="q" type="search" placeholder="Search jewelry — try ‘earrings’, ‘necklace’, ‘ring’, ‘bracelet’, ‘pendant’…" aria-label="Search products" />
       <div class="tool-row"><span class="tool-label">Category</span><div class="chips" id="chips" role="group" aria-label="Filter by category"></div></div>
       <div class="tool-row"><span class="tool-label">Budget</span><div class="chips" id="priceChips" role="group" aria-label="Filter by budget"></div></div>
@@ -360,11 +361,11 @@
     fetch("/api/create-checkout-session", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: name, price_cents: cents, sku: sku })
+      body: JSON.stringify({ name: name, price_cents: cents, sku: sku, promo_code: (document.getElementById("promoCode")||{}).value || "" })
     }).then(function(r){ return r.json(); }).then(function(d){
       if (d && d.url) { window.location.href = d.url; return; }
       btn.disabled = false; btn.textContent = oldText;
-      toast("Checkout isn't ready yet — please try again in a moment.");
+      toast((d && d.error) || "Checkout isn't ready yet — please try again in a moment.");
     }).catch(function(){
       btn.disabled = false; btn.textContent = oldText;
       toast("Checkout isn't ready yet — please try again in a moment.");

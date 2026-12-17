@@ -26,6 +26,17 @@ module.exports = async (req, res) => {
     res.status(400).json({ error: "Bad product." });
     return;
   }
+  // Referral discount approved by Mercy 2026-12-17: FAMILY15 = 15% off.
+  // Validated on the server; the browser never sets the discounted price.
+  const promo = String((body && body.promo_code) || "").trim().toUpperCase();
+  let unitCents = priceCents;
+  if (promo) {
+    if (promo !== "FAMILY15") {
+      res.status(400).json({ error: "That discount code was not recognized." });
+      return;
+    }
+    unitCents = Math.max(50, Math.round(priceCents * 0.85));
+  }
   const origin = (req.headers.origin || "https://crystalcamellia.vercel.app").replace(/\/$/, "");
   try {
     const stripe = new Stripe(key);
@@ -34,12 +45,13 @@ module.exports = async (req, res) => {
       success_url: origin + "/?paid=1",
       cancel_url: origin + "/?cancelled=1",
       shipping_address_collection: { allowed_countries: ["US"] },
+      metadata: promo ? { promo_code: promo, promo_percent_off: "15" } : {},
       line_items: [
         {
           price_data: {
             currency: "usd",
             product_data: { name, metadata: sku ? { sku } : {} },
-            unit_amount: priceCents,
+            unit_amount: unitCents,
           },
           quantity: 1,
         },
